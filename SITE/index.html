@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://api.iconify.design" crossorigin>
 <link rel="dns-prefetch" href="https://images.unsplash.com">
 <link rel="preload" as="image" href="ASSETS/logo/logo-main.svg" fetchpriority="high">
-<link rel="preload" as="image" href="ASSETS/hero/hero-fallback.jpg.png" fetchpriority="high">
+<link rel="preload" as="image" href="ASSETS/hero/hero-fallback.webp" fetchpriority="high">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Inter:wght@400;500&family=Fira+Code:wght@400&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Inter:wght@400;500&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -1564,7 +1564,7 @@ footer#footer{position:relative;overflow:hidden}
 <meta property="og:url" content="https://gridpointdigitalsolution.com/">
 <meta property="og:title" content="GridPoint Digital Solutions. Web, AI & Marketing Agency | Houston, TX">
 <meta property="og:description" content="One team. No outsourcing. Web development, AI automation, branding, and marketing that generates real revenue. 12 named clients. Real results.">
-<meta property="og:image" content="https://gridpointdigitalsolution.com/assets/og/og-default.jpg">
+<meta property="og:image" content="https://gridpointdigitalsolution.com/assets/og/og-default.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="GridPoint Digital Solutions">
@@ -1573,7 +1573,7 @@ footer#footer{position:relative;overflow:hidden}
 <meta name="twitter:site" content="@GridPointDigitalSol">
 <meta name="twitter:title" content="GridPoint Digital Solutions. Web, AI & Marketing Agency | Houston, TX">
 <meta name="twitter:description" content="One team. No outsourcing. Web development, AI automation, branding, and marketing that generates real revenue. 12 named clients. Real results.">
-<meta name="twitter:image" content="https://gridpointdigitalsolution.com/assets/og/og-default.jpg">
+<meta name="twitter:image" content="https://gridpointdigitalsolution.com/assets/og/og-default.webp">
 <link rel="canonical" href="https://gridpointdigitalsolution.com/">
 <!-- /DMS:OG -->
 <script type="application/ld+json">
@@ -1611,6 +1611,16 @@ footer#footer{position:relative;overflow:hidden}
   <link rel="stylesheet" href="promo-popup.css">
   <script src="promo-popup.js" defer></script>
 <link rel="stylesheet" href="gridpoint-enhance.css">
+<!-- Analytics: Plausible (privacy-friendly) -->
+<script defer data-domain="gridpointdigitalsolution.com" src="https://plausible.io/js/script.js"></script>
+<!-- Microsoft Clarity (heatmaps + session recordings). Replace CLARITY_ID with your project id. -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window,document,"clarity","script","CLARITY_ID");
+</script>
 </head>
 <body>
   <script src="loader.js"></script>
@@ -1679,9 +1689,7 @@ footer#footer{position:relative;overflow:hidden}
      ============================================================ -->
 <section id="hero">
   <div class="hero-video-wrap">
-    <video autoplay muted loop playsinline preload="metadata" poster="ASSETS/hero/hero-fallback.jpg.png">
-      <source src="ASSETS/hero/showreel.mp4.mp4" type="video/mp4">
-    </video>
+    <img class="hero-poster" src="ASSETS/hero/hero-fallback.webp" alt="" fetchpriority="high" decoding="async">
     <div class="hero-overlay"></div>
     <div class="hero-overlay-bottom"></div>
     <div class="hero-grid-mesh" aria-hidden="true"></div>
@@ -1885,7 +1893,7 @@ footer#footer{position:relative;overflow:hidden}
     <div class="cases-grid">
       <!-- Barceló — Featured -->
       <a href="case-barcelo.html" class="case-card featured gs-hidden">
-        <img src="ASSETS/case-studies/Barceló Hotel/Barceló Hotel (1).jpg" alt="Barceló Hotel Group case study" loading="lazy">
+        <img src="ASSETS/case-studies/Barceló Hotel/Barceló Hotel (1).webp" alt="Barceló Hotel Group case study" loading="lazy">
         <div class="case-overlay">
           <div class="case-industry">Global Hospitality · 180 Hotels · 31 Countries</div>
           <div class="case-name">Barceló Hotel Group</div>
@@ -1901,7 +1909,7 @@ footer#footer{position:relative;overflow:hidden}
       </a>
       <!-- Mercury Holidays -->
       <a href="case-mercury.html" class="case-card gs-hidden">
-        <img src="ASSETS/case-studies/Mercury Holidays/Mercury Holidays (1).jpg" alt="Mercury Holidays case study" loading="lazy">
+        <img src="ASSETS/case-studies/Mercury Holidays/Mercury Holidays (1).webp" alt="Mercury Holidays case study" loading="lazy">
         <div class="case-overlay">
           <div class="case-industry">Travel &amp; Hospitality</div>
           <div class="case-name">Mercury Holidays</div>
@@ -1916,7 +1924,7 @@ footer#footer{position:relative;overflow:hidden}
       </a>
       <!-- Kitchen Supply -->
       <a href="case-kitchen-supply.html" class="case-card gs-hidden">
-        <img src="ASSETS/case-studies/Kitchen Supply/Kitchen Supply (1).jpg" alt="Kitchen Supply Wholesale case study" loading="lazy">
+        <img src="ASSETS/case-studies/Kitchen Supply/Kitchen Supply (1).webp" alt="Kitchen Supply Wholesale case study" loading="lazy">
         <div class="case-overlay">
           <div class="case-industry">Kitchenware Ecommerce</div>
           <div class="case-name">Kitchen Supply Wholesale</div>
@@ -2227,7 +2235,7 @@ footer#footer{position:relative;overflow:hidden}
       <div class="about-visual gs-hidden">
         <div class="founder-card" data-founder="1">
           <div class="founder-img">
-            <img src="ASSETS/team/founder-gideon-afolabi.png" alt="Dr Gideon Afolabi, Co-Founder" loading="lazy">
+            <img src="ASSETS/team/founder-gideon-afolabi.webp" alt="Dr Gideon Afolabi, Co-Founder" loading="lazy">
           </div>
           <div class="founder-info">
             <div class="founder-name">Dr Gideon Afolabi</div>
@@ -2237,7 +2245,7 @@ footer#footer{position:relative;overflow:hidden}
         </div>
         <div class="founder-card" data-founder="2">
           <div class="founder-img">
-            <img src="ASSETS/team/founder2 Mr Churchill Bracknell.jpg.png" alt="Mr Churchill Bracknell, Co-Founder" loading="lazy">
+            <img src="ASSETS/team/founder2 Mr Churchill Bracknell.webp" alt="Mr Churchill Bracknell, Co-Founder" loading="lazy">
           </div>
           <div class="founder-info">
             <div class="founder-name">Mr Churchill Bracknell</div>
@@ -2247,7 +2255,7 @@ footer#footer{position:relative;overflow:hidden}
         </div>
         <div class="founder-card" data-founder="3">
           <div class="founder-img">
-            <img src="ASSETS/team/founder-churchill-bracknell.png" alt="Mr Churchill Bracknell, Co-Founder" loading="lazy">
+            <img src="ASSETS/team/founder-churchill-bracknell.webp" alt="Mr Churchill Bracknell, Co-Founder" loading="lazy">
           </div>
           <div class="founder-info">
             <div class="founder-name">Mr Churchill Bracknell</div>
@@ -2285,18 +2293,18 @@ footer#footer{position:relative;overflow:hidden}
   <div class="testi-track-wrap">
     <div class="testi-track" id="testiTrack">
       <div class="testi-card"><div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-quote">Managing a large hospitality website means every detail matters. The work improved our website flow, landing pages, content, search visibility, automation, and conversion journey. A clearer experience for guests.</p><div class="testi-author"><div class="testi-avatar"><img src="https://www.google.com/s2/favicons?domain=barcelo.com&sz=256" alt="Barceló" loading="lazy"></div><div><div class="testi-name">Barceló Hotel Group</div><div class="testi-company">Global Hospitality · +1,190% Search Impressions</div></div></div></div>
-      <div class="testi-card"><div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-quote">We wanted customers to move through destinations, travel options, and booking steps with less friction. The improvements to website, content, SEO, landing pages, and automation helped create a smoother journey.</p><div class="testi-author"><div class="testi-avatar" style="background:#0c2d6b"><img src="https://cdn.mercuryholidays.co.uk/mh-logo.png" alt="Mercury" loading="lazy"></div><div><div class="testi-name">Mercury Holidays</div><div class="testi-company">Travel &amp; Hospitality · +900% Search Impressions</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-quote">We wanted customers to move through destinations, travel options, and booking steps with less friction. The improvements to website, content, SEO, landing pages, and automation helped create a smoother journey.</p><div class="testi-author"><div class="testi-avatar" style="background:#0c2d6b"><img src="https://cdn.mercuryholidays.co.uk/mh-logo.webp" alt="Mercury" loading="lazy"></div><div><div class="testi-name">Mercury Holidays</div><div class="testi-company">Travel &amp; Hospitality · +900% Search Impressions</div></div></div></div>
       <div class="testi-card"><div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-quote">The biggest improvement was how much easier the store became to browse. Product categories, content, search visibility, and the buying flow all felt more organized. Our ecommerce site has a stronger foundation now.</p><div class="testi-author"><div class="testi-avatar"><img src="https://www.kitchensupplywholesale.com/cdn/shop/files/KSW_logo_96x96_cfd82b58-5d27-4bd4-a30a-097373b4b8be_96x96.png?v=1712253244" alt="KSW" loading="lazy"></div><div><div class="testi-name">Kitchen Supply Wholesale</div><div class="testi-company">Ecommerce · +400% Search Impressions</div></div></div></div>
       <div class="testi-card"><div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-quote">GridPoint Digital Solutions helped us build a more focused system for attracting and converting parents. Landing pages, website content, paid ads, and automation all worked together better than before.</p><div class="testi-author"><div class="testi-avatar"><img src="https://www.google.com/s2/favicons?domain=myeducationonline.co.uk&sz=256" alt="MEO" loading="lazy"></div><div><div class="testi-name">My Education Online</div><div class="testi-company">EdTech · +200% Landing Page Conversions</div></div></div></div>
       <div class="testi-card"><div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-quote">Parents needed a clearer way to understand our classes, locations, coaches, and trial sessions. The new website and landing page improvements made that journey much smoother and brought more trial enquiries.</p><div class="testi-author"><div class="testi-avatar"><img src="https://www.google.com/s2/favicons?domain=gymnastikauae.com&sz=256" alt="Gymnastika" loading="lazy"></div><div><div class="testi-name">Gymnastika UAE</div><div class="testi-company">Youth Sports · +280% Landing Conversions</div></div></div></div>
-      <div class="testi-card"><div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-quote">Our website now feels much closer to the quality of our brand. The team improved design, product structure, SEO, and Google Merchant setup in a way that made the shopping experience cleaner and easier to navigate.</p><div class="testi-author"><div class="testi-avatar" style="width:110px"><img src="https://www.christopherradko.com/cdn/shop/files/C_Radko_Logo_2_stars_BK_Tagline_22acb2c8-8f41-42bb-b1c5-dc99f6bb25a4.jpg" alt="Radko" loading="lazy"></div><div><div class="testi-name">Christopher Radko</div><div class="testi-company">Luxury Decor · +57% Search Rankings</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-quote">Our website now feels much closer to the quality of our brand. The team improved design, product structure, SEO, and Google Merchant setup in a way that made the shopping experience cleaner and easier to navigate.</p><div class="testi-author"><div class="testi-avatar" style="width:110px"><img src="https://www.christopherradko.com/cdn/shop/files/C_Radko_Logo_2_stars_BK_Tagline_22acb2c8-8f41-42bb-b1c5-dc99f6bb25a4.webp" alt="Radko" loading="lazy"></div><div><div class="testi-name">Christopher Radko</div><div class="testi-company">Luxury Decor · +57% Search Rankings</div></div></div></div>
       <!-- duplicates for seamless loop -->
       <div class="testi-card"><div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-quote">Managing a large hospitality website means every detail matters. The work improved our website flow, landing pages, content, search visibility, automation, and conversion journey. A clearer experience for guests.</p><div class="testi-author"><div class="testi-avatar"><img src="https://www.google.com/s2/favicons?domain=barcelo.com&sz=256" alt="Barceló" loading="lazy"></div><div><div class="testi-name">Barceló Hotel Group</div><div class="testi-company">Global Hospitality · +1,190% Search Impressions</div></div></div></div>
-      <div class="testi-card"><div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-quote">We wanted customers to move through destinations, travel options, and booking steps with less friction. The improvements to website, content, SEO, landing pages, and automation helped create a smoother journey.</p><div class="testi-author"><div class="testi-avatar" style="background:#0c2d6b"><img src="https://cdn.mercuryholidays.co.uk/mh-logo.png" alt="Mercury" loading="lazy"></div><div><div class="testi-name">Mercury Holidays</div><div class="testi-company">Travel &amp; Hospitality · +900% Search Impressions</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-quote">We wanted customers to move through destinations, travel options, and booking steps with less friction. The improvements to website, content, SEO, landing pages, and automation helped create a smoother journey.</p><div class="testi-author"><div class="testi-avatar" style="background:#0c2d6b"><img src="https://cdn.mercuryholidays.co.uk/mh-logo.webp" alt="Mercury" loading="lazy"></div><div><div class="testi-name">Mercury Holidays</div><div class="testi-company">Travel &amp; Hospitality · +900% Search Impressions</div></div></div></div>
       <div class="testi-card"><div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-quote">The biggest improvement was how much easier the store became to browse. Product categories, content, search visibility, and the buying flow all felt more organized. Our ecommerce site has a stronger foundation now.</p><div class="testi-author"><div class="testi-avatar"><img src="https://www.kitchensupplywholesale.com/cdn/shop/files/KSW_logo_96x96_cfd82b58-5d27-4bd4-a30a-097373b4b8be_96x96.png?v=1712253244" alt="KSW" loading="lazy"></div><div><div class="testi-name">Kitchen Supply Wholesale</div><div class="testi-company">Ecommerce · +400% Search Impressions</div></div></div></div>
       <div class="testi-card"><div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-quote">GridPoint Digital Solutions helped us build a more focused system for attracting and converting parents. Landing pages, website content, paid ads, and automation all worked together better than before.</p><div class="testi-author"><div class="testi-avatar"><img src="https://www.google.com/s2/favicons?domain=myeducationonline.co.uk&sz=256" alt="MEO" loading="lazy"></div><div><div class="testi-name">My Education Online</div><div class="testi-company">EdTech · +200% Landing Page Conversions</div></div></div></div>
       <div class="testi-card"><div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-quote">Parents needed a clearer way to understand our classes, locations, coaches, and trial sessions. The new website and landing page improvements made that journey much smoother and brought more trial enquiries.</p><div class="testi-author"><div class="testi-avatar"><img src="https://www.google.com/s2/favicons?domain=gymnastikauae.com&sz=256" alt="Gymnastika" loading="lazy"></div><div><div class="testi-name">Gymnastika UAE</div><div class="testi-company">Youth Sports · +280% Landing Conversions</div></div></div></div>
-      <div class="testi-card"><div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-quote">Our website now feels much closer to the quality of our brand. The team improved design, product structure, SEO, and Google Merchant setup in a way that made the shopping experience cleaner and easier to navigate.</p><div class="testi-author"><div class="testi-avatar" style="width:110px"><img src="https://www.christopherradko.com/cdn/shop/files/C_Radko_Logo_2_stars_BK_Tagline_22acb2c8-8f41-42bb-b1c5-dc99f6bb25a4.jpg" alt="Radko" loading="lazy"></div><div><div class="testi-name">Christopher Radko</div><div class="testi-company">Luxury Decor · +57% Search Rankings</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="testi-quote">Our website now feels much closer to the quality of our brand. The team improved design, product structure, SEO, and Google Merchant setup in a way that made the shopping experience cleaner and easier to navigate.</p><div class="testi-author"><div class="testi-avatar" style="width:110px"><img src="https://www.christopherradko.com/cdn/shop/files/C_Radko_Logo_2_stars_BK_Tagline_22acb2c8-8f41-42bb-b1c5-dc99f6bb25a4.webp" alt="Radko" loading="lazy"></div><div><div class="testi-name">Christopher Radko</div><div class="testi-company">Luxury Decor · +57% Search Rankings</div></div></div></div>
     </div>
   </div>
   <div class="container">
@@ -3221,7 +3229,7 @@ footer#footer{position:relative;overflow:hidden}
 (function(){
   var founders = {
     '1': {
-      img: 'ASSETS/team/founder-gideon-afolabi.png',
+      img: 'ASSETS/team/founder-gideon-afolabi.webp',
       name: 'Dr Gideon Afolabi',
       role: 'Co-Founder & Analytical Systems Director · Houston, TX',
       bio: [
@@ -3233,7 +3241,7 @@ footer#footer{position:relative;overflow:hidden}
       tags: ['Business Strategy','SEO & GEO','CRO','Analytics','Programming','Digital Marketing','20+ Years','Houston, TX']
     },
     '2': {
-      img: 'ASSETS/team/founder2 Mr Churchill Bracknell.jpg.png',
+      img: 'ASSETS/team/founder2 Mr Churchill Bracknell.webp',
       name: 'Mr Churchill Bracknell',
       role: 'Co-Founder, Trustee & Strategy Director · Houston, TX',
       bio: [
@@ -3245,7 +3253,7 @@ footer#footer{position:relative;overflow:hidden}
       tags: ['Business Strategy','Corporate Trustee','Digital Marketing','Content Creation','Brand Positioning','Analytical Systems','25+ Years','Houston, TX']
     },
     '3': {
-      img: 'ASSETS/team/founder-churchill-bracknell.png',
+      img: 'ASSETS/team/founder-churchill-bracknell.webp',
       name: 'Mr Churchill Bracknell',
       role: 'Co-Founder & Technical Director · Houston, TX',
       bio: [
