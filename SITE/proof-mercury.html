@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Mercury Holidays — Campaign Results</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: #050a14;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #fff;
+    display: block;
+    padding: 0;
+  }
+  .card {
+    width: 100%;
+    height: 580px;
+    background: #000000;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 36px 52px 28px 52px;
+  }
+  .card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at top right, rgba(229,168,32,0.10) 0%, transparent 45%),
+      radial-gradient(ellipse at bottom left, rgba(0,47,167,0.12) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .header { position: relative; margin-bottom: 12px; }
+  .eyebrow { color: #E5A820; text-transform: uppercase; font-size: 11px; letter-spacing: 0.22em; font-weight: 600; margin-bottom: 10px; }
+  .title { color: #FFFFFF; font-size: 26px; font-weight: 700; letter-spacing: -0.2px; }
+  .callouts { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 18px; margin-bottom: 4px; padding: 0 40px; }
+  .callout { text-align: center; }
+  .callout .num { color: #E5A820; font-size: 38px; font-weight: 800; letter-spacing: -1px; line-height: 1; display: inline-flex; align-items: center; gap: 8px; }
+  .callout .arrow { display: inline-block; width: 22px; height: 22px; background: rgba(229,168,32,0.18); border: 1px solid rgba(229,168,32,0.5); border-radius: 50%; color: #E5A820; font-size: 14px; font-weight: 800; line-height: 20px; text-align: center; }
+  .chart-area { position: relative; flex: 1; min-height: 0; margin-top: 6px; height: 320px; }
+  .footer { position: relative; display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid rgba(30,48,85,0.5); }
+  .legend { display: flex; gap: 22px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255,255,255,0.85); letter-spacing: 0.04em; }
+  .legend-sq { width: 12px; height: 12px; border-radius: 3px; }
+  .signature { color: #B8CBE8; opacity: 0.45; font-size: 11px; letter-spacing: 0.05em; }
+</style>
+<link rel="stylesheet" href="gridpoint-enhance.css">
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div class="eyebrow">Travel &amp; Hospitality</div>
+    <div class="title">Before vs After — 14 Month Campaign</div>
+  </div>
+  <div class="callouts">
+    <div class="callout"><div class="num"><span class="arrow">↑</span>+900%</div></div>
+    <div class="callout"><div class="num"><span class="arrow">↑</span>+450%</div></div>
+    <div class="callout"><div class="num"><span class="arrow">↑</span>+300%</div></div>
+  </div>
+  <div class="chart-area"><canvas id="barChart"></canvas></div>
+  <div class="footer">
+    <div class="legend">
+      <div class="legend-item"><span class="legend-sq" style="background:#1A1A1A;"></span> Baseline Period</div>
+      <div class="legend-item"><span class="legend-sq" style="background:#E5A820;"></span> Post-Campaign</div>
+    </div>
+    <div class="signature">GridPoint Digital Solutions</div>
+  </div>
+</div>
+<script>
+new Chart(document.getElementById('barChart').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['SEARCH IMPRESSIONS', 'LANDING CONVERSIONS', 'QUALIFIED LEADS'],
+    datasets: [
+      { label: 'Baseline Period', data: [5100, 38, 70], backgroundColor: '#1A1A1A', borderRadius: { topLeft: 8, topRight: 8, bottomLeft: 0, bottomRight: 0 }, borderSkipped: false, barPercentage: 0.78, categoryPercentage: 0.55 },
+      { label: 'Post-Campaign', data: [50900, 209, 280], backgroundColor: '#E5A820', borderRadius: { topLeft: 8, topRight: 8, bottomLeft: 0, bottomRight: 0 }, borderSkipped: false, barPercentage: 0.78, categoryPercentage: 0.55 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    layout: { padding: { top: 14, bottom: 0 } },
+    plugins: {
+      legend: { display: false },
+      tooltip: { backgroundColor: '#0A0A0A', borderColor: 'rgba(229,168,32,0.4)', borderWidth: 1, titleColor: '#FFFFFF', bodyColor: '#FFFFFF', padding: 12, callbacks: { label: c => c.dataset.label + ': ' + c.parsed.y.toLocaleString() } }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { color: '#FFFFFF', font: { size: 11, family: 'Inter', weight: '600' } } },
+      y: { type: 'logarithmic', min: 10, max: 100000, grid: { color: '#1A1A1A', lineWidth: 1 }, ticks: { color: 'rgba(184,203,232,0.55)', font: { size: 10 }, callback: v => [10,100,1000,10000,100000].includes(v) ? (v >= 1000 ? (v/1000).toFixed(0)+'k' : v) : '' } }
+    }
+  },
+  plugins: [{ id: 'vl', afterDatasetsDraw(chart) { const {ctx}=chart; ctx.save(); ctx.font='600 11px Inter,sans-serif'; ctx.textAlign='center'; chart.data.datasets.forEach((d,di) => { chart.getDatasetMeta(di).data.forEach((bar,i) => { ctx.fillStyle=di===1?'#E5A820':'rgba(184,203,232,0.7)'; ctx.fillText(d.data[i].toLocaleString(),bar.x,bar.y-6); }); }); ctx.restore(); } }]
+});
+</script>
+<script src="gridpoint-enhance.js" defer></script>
+</body>
+</html>

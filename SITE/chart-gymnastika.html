@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Gymnastika UAE — Campaign Results</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: transparent;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #fff;
+  }
+  .container {
+    max-width: 100%;
+    background: #fff;
+    color: #1e293b;
+    border-radius: 0;
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #000000 0%, #1A1A1A 100%);
+    color: #fff;
+    padding: 32px 40px;
+    text-align: center;
+    position: relative;
+  }
+  .header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at top right, rgba(229,168,32,0.18) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom left, rgba(0,47,167,0.20) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .header > * { position: relative; }
+  .badge {
+    display:inline-block;
+    background: rgba(229,168,32,0.18);
+    border: 1px solid rgba(229,168,32,0.5);
+    color: #E5A820;
+    padding: 4px 14px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .header h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.5px; }
+  .header h1 .accent { color: #E5A820; }
+  .header p { font-size: 14px; opacity: 0.85; font-style: italic; }
+  .body { padding: 32px 40px; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } }
+  .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; border-left: 5px solid #002FA7; }
+  .kpi.amber { border-left-color: #E5A820; }
+  .kpi.navy  { border-left-color: #1A1A1A; }
+  .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: #64748b; font-weight: 600; margin-bottom: 6px; }
+  .kpi-value { font-size: 34px; font-weight: 800; color: #002FA7; margin-bottom: 4px; letter-spacing: -1px; }
+  .kpi.amber .kpi-value { color: #E5A820; }
+  .kpi.navy  .kpi-value { color: #1A1A1A; }
+  .kpi-sub { font-size: 12px; color: #475569; }
+  .kpi-detail { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; font-size: 11px; color: #64748b; }
+  .kpi-detail strong { color: #1e293b; }
+  .source-tag { display: inline-block; background: #fef3c7; color: #92400e; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px; margin-top: 5px; }
+  .work-strip {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px;
+    padding: 14px 16px;
+    background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1px solid #fde68a; border-radius: 10px; align-items: center;
+  }
+  .work-strip .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: #92400e; font-weight: 700; margin-right: 4px; }
+  .work-pill { background: #fff; border: 1px solid #fde68a; color: #92400e; font-size: 11px; padding: 5px 10px; border-radius: 12px; font-weight: 500; }
+  .work-pill .dot { display:inline-block; width:5px; height:5px; border-radius:50%; background:#E5A820; margin-right:6px; vertical-align: middle; }
+  .chart-section { margin-bottom: 28px; }
+  .section-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #1e293b; }
+  .chart-wrap { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; height: 320px; }
+  .footer { background: #f1f5f9; padding: 16px 40px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; }
+</style>
+<link rel="stylesheet" href="gridpoint-enhance.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="badge">Case Study · Youth Sports UAE</span>
+      <h1>Gymnastika <span class="accent">UAE</span></h1>
+      <p>10-Month Integrated Campaign — SEO + Content + Email + CRO</p>
+    </div>
+    <div class="body">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Search Impressions</div>
+          <div class="kpi-value">+330%</div>
+          <div class="kpi-sub">4.3x Google visibility</div>
+          <div class="kpi-detail">Before: <strong>~2,800/mo</strong><br>After: <strong>~12,040/mo</strong><div class="source-tag">Google Search Console</div></div>
+        </div>
+        <div class="kpi amber">
+          <div class="kpi-label">Landing Conversions</div>
+          <div class="kpi-value">+280%</div>
+          <div class="kpi-sub">Enquiry / sign-up completions</div>
+          <div class="kpi-detail">Before: <strong>~28/mo</strong><br>After: <strong>~106/mo</strong><div class="source-tag">GA4 Event Data</div></div>
+        </div>
+        <div class="kpi navy">
+          <div class="kpi-label">Qualified Leads</div>
+          <div class="kpi-value">+170%</div>
+          <div class="kpi-sub">Real student / parent enquiries</div>
+          <div class="kpi-detail">Before: <strong>~19/mo</strong><br>After: <strong>~52/mo</strong><div class="source-tag">CRM / GA4 Goals</div></div>
+        </div>
+      </div>
+
+      <div class="work-strip">
+        <span class="lbl">Work behind the numbers:</span>
+        <span class="work-pill"><span class="dot"></span>Website rebuilt from the ground up</span>
+        <span class="work-pill"><span class="dot"></span>Email automation deployed month 3</span>
+        <span class="work-pill"><span class="dot"></span>CRO testing active from month 2</span>
+      </div>
+
+      <div class="chart-section">
+        <div class="section-title">Before vs After — Monthly Volume</div>
+        <div class="chart-wrap"><canvas id="comparisonChart"></canvas></div>
+      </div>
+      <div class="chart-section">
+        <div class="section-title">10-Month Trend — Impressions, Conversions &amp; Leads</div>
+        <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+      </div>
+    </div>
+    <div class="footer">
+      Client: Gymnastika UAE &nbsp;·&nbsp; Sources: Google Search Console · GA4 · CRM &nbsp;·&nbsp; GridPoint Digital Solutions
+    </div>
+  </div>
+
+<script>
+new Chart(document.getElementById('comparisonChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Search Impressions', 'Landing Conversions', 'Qualified Leads'],
+    datasets: [
+      { label: 'Before', data: [2800, 28, 19], backgroundColor: '#1A1A1A', borderRadius: 6 },
+      { label: 'After',  data: [12040, 106, 52], backgroundColor: '#E5A820', borderRadius: 6 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: { y: { type: 'logarithmic', title: { display: true, text: 'Monthly volume (log scale)' } } },
+    plugins: {
+      legend: { position: 'top' },
+      tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y.toLocaleString() } }
+    }
+  }
+});
+
+const months = ['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10'];
+new Chart(document.getElementById('trendChart'), {
+  type: 'line',
+  data: {
+    labels: months,
+    datasets: [
+      {
+        label: 'Search Impressions',
+        data: [2800,3400,4900,6200,8100,10400,9800,11200,10900,12040],
+        borderColor: '#002FA7', backgroundColor: 'rgba(0,47,167,0.10)',
+        fill: true, tension: 0.4, pointRadius: 3, borderWidth: 2.4, yAxisID: 'y'
+      },
+      {
+        label: 'Landing Conversions',
+        data: [28,38,52,64,79,88,96,102,108,106],
+        borderColor: '#E5A820', backgroundColor: 'rgba(229,168,32,0.10)',
+        fill: false, tension: 0.4, pointRadius: 3, borderWidth: 2.4, yAxisID: 'y1'
+      },
+      {
+        label: 'Qualified Leads',
+        data: [14,19,26,34,42,46,50,52,51,52],
+        borderColor: '#1A1A1A', backgroundColor: 'rgba(30,48,85,0.08)',
+        fill: false, tension: 0.4, pointRadius: 3, borderWidth: 2.4, borderDash: [5,4], yAxisID: 'y1'
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      y:  { position: 'left',  ticks: { callback: v => v.toLocaleString() }, title: { display: true, text: 'Impressions' } },
+      y1: { position: 'right', ticks: { callback: v => v.toLocaleString() }, title: { display: true, text: 'Conversions / Leads' }, grid: { display: false } }
+    }
+  }
+});
+</script>
+<script src="gridpoint-enhance.js" defer></script>
+</body>
+</html>

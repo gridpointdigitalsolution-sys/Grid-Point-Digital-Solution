@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="g3" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#0A0A0A"/>
+      <stop offset="1" stop-color="#1A1A1A"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#g3)"/>
+  <circle cx="200" cy="230" r="78" fill="#222" stroke="#E5A820" stroke-width="2"/>
+  <path d="M70 600 C 90 430, 310 430, 330 600 Z" fill="#1A1A1A" stroke="#E5A820" stroke-width="2"/>
+  <text x="200" y="540" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="14" font-weight="800" fill="#E5A820" letter-spacing="4">FOUNDER 03</text>
+  <text x="200" y="565" text-anchor="middle" font-family="monospace" font-size="9" fill="#888" letter-spacing="2">GRIDPOINT</text>
+</svg>

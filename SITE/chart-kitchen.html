@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Kitchen Supply Wholesale — Search Console Results</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Google Sans', Roboto, Arial, sans-serif; background: #f8f9fa; color: #202124; font-size: 14px; }
+  .topbar { height: 56px; background: #fff; border-bottom: 1px solid #dadce0; display: flex; align-items: center; padding: 0 16px; }
+  .menu-icon { width: 24px; height: 24px; display: flex; flex-direction: column; justify-content: space-between; padding: 5px 0; margin-right: 16px; }
+  .menu-icon span { display:block; height:2px; background:#5f6368; border-radius:1px; }
+  .gsc-logo { display: flex; align-items: center; gap: 8px; font-size: 20px; color: #5f6368; font-weight: 400; }
+  .gsc-logo .g-blue { color: #4285F4; font-weight: 500; }
+  .property-selector { margin-left: 28px; display: flex; align-items: center; gap: 8px; padding: 5px 10px; border: 1px solid #dadce0; border-radius: 4px; color: #3c4043; background: #fff; font-size: 13px; }
+  .property-selector .domain { font-weight: 500; }
+  .top-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+  .icon-btn { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #5f6368; font-size: 16px; }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #ea580c, #c2410c); color: #fff; display:flex; align-items:center; justify-content:center; font-weight: 500; font-size: 13px; }
+  .layout { display: flex; min-height: calc(100vh - 56px); }
+  .sidebar { width: 240px; flex-shrink: 0; background: #fff; border-right: 1px solid #dadce0; padding: 16px 0; }
+  .nav-item { display: flex; align-items: center; gap: 14px; padding: 10px 20px; color: #3c4043; font-size: 13px; border-radius: 0 24px 24px 0; margin-right: 8px; }
+  .nav-item.active { background: #e8f0fe; color: #1967d2; font-weight: 500; }
+  .nav-icon { width: 18px; display: inline-flex; align-items: center; justify-content: center; }
+  .nav-section-title { padding: 14px 20px 5px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #5f6368; font-weight: 500; }
+  .main { flex: 1; padding: 24px 28px; }
+  .breadcrumb { color: #5f6368; font-size: 13px; margin-bottom: 4px; }
+  .page-title { font-size: 20px; font-weight: 400; color: #202124; margin-bottom: 4px; }
+  .page-sub { color: #5f6368; font-size: 13px; margin-bottom: 18px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border: 1px solid #dadce0; border-radius: 16px; background: #fff; font-size: 12px; color: #3c4043; }
+  .chip.primary { background: #e8f0fe; border-color: #d2e3fc; color: #1967d2; }
+  .chip.add { color: #1a73e8; border-style: dashed; }
+  .metric-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: #fff; border: 1px solid #dadce0; border-radius: 8px 8px 0 0; overflow: hidden; }
+  .tile { padding: 14px 18px; border-right: 1px solid #dadce0; border-top: 4px solid transparent; background: #fff; }
+  .tile:last-child { border-right: none; }
+  .tile.active-blue { border-top-color: #4285F4; }
+  .tile.active-purple { border-top-color: #7B1FA2; }
+  .tile.active-green { border-top-color: #0F9D58; }
+  .tile.active-orange { border-top-color: #F4B400; }
+  .tile-label { color: #5f6368; font-size: 11px; font-weight: 500; display: flex; align-items: center; gap: 5px; margin-bottom: 4px; }
+  .swatch { width: 9px; height: 9px; border-radius: 50%; }
+  .swatch.blue { background: #4285F4; } .swatch.purple { background: #7B1FA2; } .swatch.green { background: #0F9D58; } .swatch.orange { background: #F4B400; }
+  .tile-value { font-size: 24px; font-weight: 400; color: #202124; line-height: 1.2; }
+  .tile-delta { font-size: 11px; margin-top: 3px; color: #0F9D58; font-weight: 500; }
+  .chart-card { background: #fff; border: 1px solid #dadce0; border-top: none; border-radius: 0 0 8px 8px; padding: 18px; margin-bottom: 22px; }
+  .chart-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .chart-toolbar .legend { display: flex; gap: 14px; font-size: 12px; color: #3c4043; }
+  .chart-toolbar .legend-item { display: flex; align-items: center; gap: 5px; }
+  .chart-toolbar .actions { display: flex; gap: 8px; color: #5f6368; font-size: 12px; }
+  .chart-wrap { height: 260px; position: relative; }
+  .table-card { background: #fff; border: 1px solid #dadce0; border-radius: 8px; overflow: hidden; }
+  .tabs { display: flex; border-bottom: 1px solid #dadce0; padding: 0 14px; overflow-x: auto; }
+  .tab { padding: 12px 16px; color: #5f6368; font-size: 12px; border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+  .tab.active { color: #1a73e8; border-bottom-color: #1a73e8; font-weight: 500; }
+  .table-toolbar { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid #dadce0; font-size: 12px; color: #5f6368; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 8px 14px; text-align: left; border-bottom: 1px solid #f1f3f4; }
+  th { font-weight: 500; color: #5f6368; background: #fafafa; font-size: 11px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pagination { display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 10px 14px; color: #5f6368; font-size: 12px; }
+  .footer-note { text-align: center; color: #80868b; font-size: 11px; padding: 16px; }
+</style>
+<link rel="stylesheet" href="gridpoint-enhance.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="menu-icon"><span></span><span></span><span></span></div>
+  <div class="gsc-logo"><span class="g-blue">Google</span> <span>Search Console</span></div>
+  <div class="property-selector">
+    <span style="color:#34A853;">●</span>
+    <span class="domain">https://www.kitchensupplywholesale.com/</span>
+    <span style="color:#5f6368;">▾</span>
+  </div>
+  <div class="top-right">
+    <div class="icon-btn">?</div>
+    <div class="icon-btn">⚙</div>
+    <div class="avatar">K</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="nav-item"><span class="nav-icon">⌂</span> Overview</div>
+    <div class="nav-item active"><span class="nav-icon">📈</span> Performance</div>
+    <div class="nav-item"><span class="nav-icon">🔎</span> URL Inspection</div>
+    <div class="nav-section-title">Indexing</div>
+    <div class="nav-item"><span class="nav-icon">📄</span> Pages</div>
+    <div class="nav-item"><span class="nav-icon">🛒</span> Shopping</div>
+    <div class="nav-item"><span class="nav-icon">🗺</span> Sitemaps</div>
+    <div class="nav-section-title">Experience</div>
+    <div class="nav-item"><span class="nav-icon">⚡</span> Page experience</div>
+    <div class="nav-item"><span class="nav-icon">⊙</span> Core Web Vitals</div>
+    <div class="nav-section-title">Enhancements</div>
+    <div class="nav-item"><span class="nav-icon">★</span> Products</div>
+    <div class="nav-item"><span class="nav-icon">★</span> Breadcrumbs</div>
+  </aside>
+
+  <main class="main">
+    <div class="breadcrumb">Performance › Search results</div>
+    <div class="page-title">Performance on Search results</div>
+    <div class="page-sub">Last updated: 3 hours ago</div>
+    <div class="filters">
+      <div class="chip primary">Search type: Web <span>✕</span></div>
+      <div class="chip primary">Date: Last 12 months <span>✕</span></div>
+      <div class="chip primary">Compare: Previous period <span>✕</span></div>
+      <div class="chip add">+ New</div>
+    </div>
+    <div class="metric-tiles">
+      <div class="tile active-blue">
+        <div class="tile-label"><span class="swatch blue"></span> Total clicks</div>
+        <div class="tile-value">5,142</div>
+        <div class="tile-delta">▲ +240% vs previous</div>
+      </div>
+      <div class="tile active-purple">
+        <div class="tile-label"><span class="swatch purple"></span> Total impressions</div>
+        <div class="tile-value">110,387</div>
+        <div class="tile-delta">▲ +400% vs previous</div>
+      </div>
+      <div class="tile active-green">
+        <div class="tile-label"><span class="swatch green"></span> Average CTR</div>
+        <div class="tile-value">4.7%</div>
+        <div class="tile-delta">▲ +1.2pp vs previous</div>
+      </div>
+      <div class="tile active-orange">
+        <div class="tile-label"><span class="swatch orange"></span> Average position</div>
+        <div class="tile-value">16.8</div>
+        <div class="tile-delta">▲ Up 19.4 positions</div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-toolbar">
+        <div class="legend">
+          <span class="legend-item"><span class="swatch blue"></span> Clicks</span>
+          <span class="legend-item"><span class="swatch purple"></span> Impressions</span>
+        </div>
+        <div class="actions"><span>⬇ Export</span> &nbsp; <span>⋮</span></div>
+      </div>
+      <div class="chart-wrap"><canvas id="perfChart"></canvas></div>
+    </div>
+    <div class="table-card">
+      <div class="tabs">
+        <div class="tab active">QUERIES</div>
+        <div class="tab">PAGES</div>
+        <div class="tab">COUNTRIES</div>
+        <div class="tab">DEVICES</div>
+        <div class="tab">DATES</div>
+      </div>
+      <div class="table-toolbar"><span>Top queries</span><span>⬇ Export</span></div>
+      <table>
+        <thead><tr><th>Top queries</th><th class="num">Clicks</th><th class="num">Impressions</th><th class="num">CTR</th><th class="num">Position</th></tr></thead>
+        <tbody>
+          <tr><td>wholesale kitchen supplies</td><td class="num">684</td><td class="num">12,420</td><td class="num">5.5%</td><td class="num">6.4</td></tr>
+          <tr><td>commercial kitchen equipment wholesale</td><td class="num">512</td><td class="num">9,860</td><td class="num">5.2%</td><td class="num">8.9</td></tr>
+          <tr><td>bulk restaurant supplies</td><td class="num">438</td><td class="num">8,720</td><td class="num">5.0%</td><td class="num">10.7</td></tr>
+          <tr><td>wholesale stainless steel cookware</td><td class="num">392</td><td class="num">8,140</td><td class="num">4.8%</td><td class="num">12.3</td></tr>
+          <tr><td>commercial cookware suppliers</td><td class="num">348</td><td class="num">7,510</td><td class="num">4.6%</td><td class="num">13.1</td></tr>
+          <tr><td>wholesale baking sheets</td><td class="num">301</td><td class="num">6,840</td><td class="num">4.4%</td><td class="num">14.5</td></tr>
+          <tr><td>restaurant cutlery bulk</td><td class="num">268</td><td class="num">6,150</td><td class="num">4.4%</td><td class="num">15.6</td></tr>
+          <tr><td>wholesale chef knives</td><td class="num">232</td><td class="num">5,710</td><td class="num">4.1%</td><td class="num">16.8</td></tr>
+          <tr><td>commercial mixing bowls</td><td class="num">198</td><td class="num">5,140</td><td class="num">3.9%</td><td class="num">17.9</td></tr>
+          <tr><td>catering supply b2b</td><td class="num">172</td><td class="num">4,620</td><td class="num">3.7%</td><td class="num">19.2</td></tr>
+        </tbody>
+      </table>
+      <div class="pagination">Rows per page: 10 ▾ &nbsp; 1–10 of 1,824 &nbsp; ‹ &nbsp; ›</div>
+    </div>
+    <div class="footer-note">© 2026 Google · Privacy · Terms</div>
+  </main>
+</div>
+
+<script>
+const labels = (() => {
+  const out = []; const end = new Date(2026, 4, 1);
+  for (let i = 11; i >= 0; i--) {
+    const d = new Date(end); d.setMonth(end.getMonth() - i);
+    out.push(d.toLocaleDateString('en-US', { month: 'short', year: '2-digit' }));
+  }
+  return out;
+})();
+const impressions = [22000,27000,35000,46000,58000,70000,82000,91000,98000,104000,108000,110387];
+const clicks      = [1500,1800,2300,2900,3500,4000,4400,4700,4900,5000,5050,5142];
+
+new Chart(document.getElementById('perfChart').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: labels,
+    datasets: [
+      { label: 'Clicks', data: clicks, borderColor: '#4285F4', backgroundColor: 'rgba(66,133,244,0.08)', fill: true, tension: 0.35, pointRadius: 0, borderWidth: 2, yAxisID: 'y' },
+      { label: 'Impressions', data: impressions, borderColor: '#7B1FA2', backgroundColor: 'rgba(123,31,162,0.06)', fill: true, tension: 0.35, pointRadius: 0, borderWidth: 2, yAxisID: 'y1' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: '#f1f3f4' }, ticks: { color: '#5f6368', font:{size:10} } },
+      y: { position: 'left', grid: { color: '#f1f3f4' }, ticks: { color: '#4285F4', font:{size:10}, callback: v => v.toLocaleString() } },
+      y1: { position: 'right', grid: { display: false }, ticks: { color: '#7B1FA2', font:{size:10}, callback: v => v.toLocaleString() } }
+    }
+  }
+});
+</script>
+<script src="gridpoint-enhance.js" defer></script>
+</body>
+</html>

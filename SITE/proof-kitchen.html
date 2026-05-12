@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Kitchen Supply Wholesale — Campaign Results</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: linear-gradient(135deg, #431407 0%, #7c2d12 100%); color: #fff; min-height: 580px; padding: 24px 20px; }
+  .container { max-width: 100%; background: #fff; color: #1e293b; border-radius: 16px; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.4); }
+  .header { background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%); color: #fff; padding: 28px 32px; text-align: center; }
+  .header .badge { display:inline-block; background:rgba(255,255,255,0.18); padding:4px 12px; border-radius:12px; font-size:11px; font-weight:600; letter-spacing:0.5px; margin-bottom:10px; }
+  .header h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.5px; }
+  .header p { font-size: 14px; opacity: 0.9; }
+  .body { padding: 28px 32px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+  .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; border-left: 5px solid #ea580c; }
+  .kpi.green { border-left-color: #10b981; }
+  .kpi.purple { border-left-color: #8b5cf6; }
+  .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; font-weight: 600; margin-bottom: 6px; }
+  .kpi-value { font-size: 32px; font-weight: 800; color: #ea580c; margin-bottom: 4px; }
+  .kpi.green .kpi-value { color: #10b981; }
+  .kpi.purple .kpi-value { color: #8b5cf6; }
+  .kpi-sub { font-size: 12px; color: #475569; }
+  .source-tag { display: inline-block; background: #ffedd5; color: #9a3412; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px; margin-top: 6px; }
+  .chart-section { margin-bottom: 24px; }
+  .section-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: #1e293b; }
+  .chart-wrap { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; height: 280px; }
+  .footer { background: #f1f5f9; padding: 14px 32px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; }
+</style>
+<link rel="stylesheet" href="gridpoint-enhance.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="badge">CASE STUDY · ECOMMERCE</span>
+      <h1>Kitchen Supply Wholesale</h1>
+      <p>Ecommerce + B2B Wholesale SEO Performance</p>
+    </div>
+    <div class="body">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Search Impressions</div>
+          <div class="kpi-value">+400%</div>
+          <div class="kpi-sub">5x product visibility</div>
+          <div class="source-tag">Google Search Console</div>
+        </div>
+        <div class="kpi green">
+          <div class="kpi-label">Organic Clicks</div>
+          <div class="kpi-value">+240%</div>
+          <div class="kpi-sub">3.4x clicks to product pages</div>
+          <div class="source-tag">Google Search Console</div>
+        </div>
+        <div class="kpi purple">
+          <div class="kpi-label">Organic Leads</div>
+          <div class="kpi-value">+70%</div>
+          <div class="kpi-sub">B2B wholesale enquiry forms</div>
+          <div class="source-tag">CRM / GA4 Goals</div>
+        </div>
+      </div>
+      <div class="chart-section">
+        <div class="section-title">Before vs After — Monthly Volume</div>
+        <div class="chart-wrap"><canvas id="comparisonChart"></canvas></div>
+      </div>
+      <div class="chart-section">
+        <div class="section-title">Organic Clicks &amp; Impressions Trend (12 Months)</div>
+        <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+      </div>
+    </div>
+    <div class="footer">Client: Kitchen Supply Wholesale &nbsp;·&nbsp; Sources: Google Search Console · GA4 · CRM</div>
+  </div>
+<script>
+new Chart(document.getElementById('comparisonChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Search Impressions', 'Organic Clicks', 'Wholesale Leads'],
+    datasets: [
+      { label: 'Before', data: [22000, 1500, 60], backgroundColor: '#cbd5e1', borderRadius: 6 },
+      { label: 'After',  data: [110000, 5100, 102], backgroundColor: '#ea580c', borderRadius: 6 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: { y: { type: 'logarithmic', title: { display: true, text: 'Monthly volume (log scale)' } } },
+    plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y.toLocaleString() } } }
+  }
+});
+const months = ['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11','M12'];
+new Chart(document.getElementById('trendChart'), {
+  type: 'line',
+  data: {
+    labels: months,
+    datasets: [
+      { label: 'Impressions', data: [22000,27000,35000,46000,58000,70000,82000,91000,98000,104000,108000,110000], borderColor: '#ea580c', backgroundColor:'rgba(234,88,12,0.12)', fill:true, tension:0.35, pointRadius:3, yAxisID:'y1' },
+      { label: 'Clicks', data: [1500,1800,2300,2900,3500,4000,4400,4700,4900,5000,5050,5100], borderColor: '#10b981', backgroundColor:'rgba(16,185,129,0.10)', fill:true, tension:0.35, pointRadius:3, yAxisID:'y' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      y:  { position: 'left',  ticks: { callback: v => v.toLocaleString() }, title: { display: true, text: 'Clicks' } },
+      y1: { position: 'right', ticks: { callback: v => v.toLocaleString() }, title: { display: true, text: 'Impressions' }, grid: { display: false } }
+    }
+  }
+});
+</script>
+<script src="gridpoint-enhance.js" defer></script>
+</body>
+</html>

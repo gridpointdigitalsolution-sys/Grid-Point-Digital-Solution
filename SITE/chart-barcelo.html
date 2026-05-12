@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Barceló Hotel Group — Campaign Results</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: transparent;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #fff;
+  }
+  .container {
+    max-width: 100%;
+    background: #fff;
+    color: #1e293b;
+    border-radius: 0;
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: #fff;
+    padding: 32px 40px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+  }
+  .header p { font-size: 14px; opacity: 0.9; }
+  .body { padding: 32px 40px; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } }
+  .kpi {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    border-left: 5px solid #4f46e5;
+  }
+  .kpi.green { border-left-color: #10b981; }
+  .kpi.orange { border-left-color: #f59e0b; }
+  .kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; font-weight: 600; margin-bottom: 6px; }
+  .kpi-value { font-size: 36px; font-weight: 800; color: #4f46e5; margin-bottom: 4px; }
+  .kpi.green .kpi-value { color: #10b981; }
+  .kpi.orange .kpi-value { color: #f59e0b; }
+  .kpi-sub { font-size: 12px; color: #475569; }
+  .kpi-detail { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; font-size: 11px; color: #64748b; }
+  .kpi-detail strong { color: #1e293b; }
+  .source-tag { display: inline-block; background: #e0e7ff; color: #4338ca; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px; margin-top: 5px; }
+  .chart-section { margin-bottom: 28px; }
+  .section-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #1e293b; }
+  .chart-wrap { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; height: 320px; }
+  .footer { background: #f1f5f9; padding: 16px 40px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; }
+</style>
+<link rel="stylesheet" href="gridpoint-enhance.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span style="display:inline-block;background:rgba(255,255,255,0.15);padding:4px 12px;border-radius:12px;font-size:11px;font-weight:600;letter-spacing:0.5px;margin-bottom:10px;">CAMPAIGN · CASE STUDY</span>
+      <h1>Barceló Hotel Group</h1>
+      <p>SEO &amp; Conversion Growth — Before vs After Campaign</p>
+    </div>
+    <div class="body">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Search Impressions</div>
+          <div class="kpi-value">+1,190%</div>
+          <div class="kpi-sub">Google search visibility</div>
+          <div class="kpi-detail">Before: <strong>~8,000/mo</strong><br>After: <strong>~103,000+/mo</strong><div class="source-tag">Google Search Console</div></div>
+        </div>
+        <div class="kpi green">
+          <div class="kpi-label">Landing Page Conversions</div>
+          <div class="kpi-value">+800%</div>
+          <div class="kpi-sub">Booking form completions</div>
+          <div class="kpi-detail">Before: <strong>50/mo</strong><br>After: <strong>~450+/mo</strong><div class="source-tag">GA4 Event Data</div></div>
+        </div>
+        <div class="kpi orange">
+          <div class="kpi-label">Qualified Leads</div>
+          <div class="kpi-value">+400%</div>
+          <div class="kpi-sub">Sales conversations generated</div>
+          <div class="kpi-detail">5x growth in real opportunities<div class="source-tag">CRM / GA4 Goals</div></div>
+        </div>
+      </div>
+
+      <div class="chart-section">
+        <div class="section-title">Before vs After — Monthly Volume</div>
+        <div class="chart-wrap"><canvas id="comparisonChart"></canvas></div>
+      </div>
+
+      <div class="chart-section">
+        <div class="section-title">Search Impressions Trend (12 Months)</div>
+        <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+      </div>
+    </div>
+    <div class="footer">
+      Client: Barceló Hotel Group &nbsp;·&nbsp; Data sources: Google Search Console · GA4 · CRM
+    </div>
+  </div>
+
+<script>
+new Chart(document.getElementById('comparisonChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Search Impressions', 'Landing Conversions', 'Qualified Leads'],
+    datasets: [
+      { label: 'Before', data: [8000, 50, 10], backgroundColor: '#cbd5e1', borderRadius: 6 },
+      { label: 'After',  data: [103000, 450, 50], backgroundColor: '#4f46e5', borderRadius: 6 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: { y: { type: 'logarithmic', title: { display: true, text: 'Monthly volume (log scale)' } } },
+    plugins: {
+      legend: { position: 'top' },
+      tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y.toLocaleString() } }
+    }
+  }
+});
+
+new Chart(document.getElementById('trendChart'), {
+  type: 'line',
+  data: {
+    labels: ['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11','M12'],
+    datasets: [{
+      label: 'Search Impressions',
+      data: [8000,9500,13000,21000,32000,45000,58000,70000,81000,90000,97000,103000],
+      borderColor: '#4f46e5',
+      backgroundColor: 'rgba(79,70,229,0.15)',
+      fill: true, tension: 0.35, pointRadius: 4, pointBackgroundColor: '#4f46e5'
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { y: { ticks: { callback: v => v.toLocaleString() } } }
+  }
+});
+</script>
+<script src="gridpoint-enhance.js" defer></script>
+</body>
+</html>
